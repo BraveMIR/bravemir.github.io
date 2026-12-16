@@ -2,7 +2,7 @@ export type Locale = "ko" | "en";
 
 export const dict = {
   ko: {
-    nav: { about: "About", vision: "Vision", work: "What we do", values: "Values", contact: "Contact" },
+    nav: { about: "About", vision: "Vision", work: "What we do", values: "Values", contact: "Contact", notice: "공고" },
     navLabel: "주요 메뉴",
     langLabel: "언어 선택",
     menuOpen: "메뉴 열기",
@@ -48,6 +48,15 @@ export const dict = {
       copy: "주소 복사",
       copied: "복사됨",
     },
+    notice: {
+      heading: "공고",
+      lead: "브레이브미르의 공고를 안내합니다.",
+      empty: "아직 등록된 공고가 없습니다.",
+      dateLabel: "게시일",
+      titleLabel: "제목",
+      attachments: "첨부파일",
+      back: "목록으로",
+    },
     footer: {
       ceoLabel: "대표이사",
       regLabel: "사업자등록번호",
@@ -57,7 +66,7 @@ export const dict = {
     },
   },
   en: {
-    nav: { about: "About", vision: "Vision", work: "What we do", values: "Values", contact: "Contact" },
+    nav: { about: "About", vision: "Vision", work: "What we do", values: "Values", contact: "Contact", notice: "Notice" },
     navLabel: "Main menu",
     langLabel: "Choose language",
     menuOpen: "Open menu",
@@ -102,6 +111,15 @@ export const dict = {
       emailLabel: "Business inquiries",
       copy: "Copy address",
       copied: "Copied",
+    },
+    notice: {
+      heading: "Notice",
+      lead: "Official notices from BRAVEMIR. Notices are published in Korean.",
+      empty: "No notices have been posted yet.",
+      dateLabel: "Date",
+      titleLabel: "Title",
+      attachments: "Attachments",
+      back: "Back to list",
     },
     footer: {
       ceoLabel: "CEO",

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
@@ -38,6 +40,9 @@ export function Header() {
   const { t } = useLocale();
   const reduce = useReducedMotion();
   const { lenis, scrollToHash } = useSmoothScroll();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const onNotice = pathname.startsWith("/notice");
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -118,6 +123,8 @@ export function Header() {
   /* In-page navigation through Lenis (or native smooth scroll for reduced motion).
      From the open menu, close it first and scroll once the page is unlocked again. */
   const go = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
+    // Off the home page, section links are ordinary links to "/#id".
+    if (!isHome) return;
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (open) {
@@ -129,7 +136,8 @@ export function Header() {
   };
 
   const visible = open || !hidden;
-  const barBg = solid && !open ? "bg-abyss/95 border-line-dark" : "bg-transparent border-transparent";
+  const sectionHref = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+  const barBg = (solid || !isHome) && !open ? "bg-abyss/95 border-line-dark" : "bg-transparent border-transparent";
 
   return (
     <>
@@ -150,7 +158,7 @@ export function Header() {
       >
         <div className="gutter flex h-16 items-center justify-between md:h-[4.5rem]">
           <a
-            href="#top"
+            href={isHome ? "#top" : "/"}
             onClick={(e) => go(e, "#top")}
             className="font-wide text-[0.95rem] font-semibold tracking-[0.02em] md:text-base"
           >
@@ -163,7 +171,7 @@ export function Header() {
                 {SECTIONS.map((id) => (
                   <li key={id}>
                     <a
-                      href={`#${id}`}
+                      href={sectionHref(id)}
                       onClick={(e) => go(e, `#${id}`)}
                       className="whitespace-nowrap text-sm text-paper/80 transition-colors duration-200 hover:text-paper"
                     >
@@ -171,6 +179,17 @@ export function Header() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/notice/"
+                    aria-current={onNotice ? "page" : undefined}
+                    className={`whitespace-nowrap text-sm transition-colors duration-200 hover:text-paper ${
+                      onNotice ? "text-paper" : "text-paper/80"
+                    }`}
+                  >
+                    {t.nav.notice}
+                  </Link>
+                </li>
               </ul>
             </nav>
             <span aria-hidden className="h-4 w-px bg-line-dark" />
@@ -212,7 +231,7 @@ export function Header() {
                 {SECTIONS.map((id) => (
                   <li key={id}>
                     <a
-                      href={`#${id}`}
+                      href={sectionHref(id)}
                       onClick={(e) => go(e, `#${id}`)}
                       className="font-wide text-[clamp(2rem,10vw,3rem)] font-medium leading-none tracking-[-0.01em]"
                     >
@@ -220,6 +239,16 @@ export function Header() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/notice/"
+                    onClick={() => setOpen(false)}
+                    aria-current={onNotice ? "page" : undefined}
+                    className="font-wide text-[clamp(2rem,10vw,3rem)] font-medium leading-none tracking-[-0.01em]"
+                  >
+                    {t.nav.notice}
+                  </Link>
+                </li>
               </ul>
             </nav>
             <div className="gutter border-t border-line-dark py-8">

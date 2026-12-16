@@ -36,7 +36,7 @@ export const viewport: Viewport = {
   themeColor: "#050b15",
 };
 
-const INTRO_SCRIPT = `(function(){try{if(location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("bravemir-intro-seen"))return;document.documentElement.setAttribute("data-intro","play")}catch(e){}})()`;
+const INTRO_SCRIPT = `(function(){try{if(location.pathname!=="/"||location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("bravemir-intro-seen"))return;document.documentElement.setAttribute("data-intro","play")}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
