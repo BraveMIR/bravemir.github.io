@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* BRAVEMIR design tokens
+   black / white / deep navy only. No gradients-as-decoration, no cards, no shadows. */
+@theme {
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-navy: #0b1627;
+  --color-abyss: #050b15;
+  --color-mist: #8c96a6;
+  --color-slate: #4a5566;
+  --color-line-dark: rgb(255 255 255 / 0.14);
+  --color-line-light: rgb(0 0 0 / 0.12);
+
+  --font-sans: var(--font-archivo), var(--font-noto-kr), system-ui, sans-serif;
+  --font-kr: var(--font-noto-kr), var(--font-archivo), system-ui, sans-serif;
+
+  --ease-brave: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    background: var(--color-abyss);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga";
+    text-rendering: optimizeLegibility;
+  }
+  html:lang(ko) body { font-family: var(--font-kr); word-break: keep-all; }
+  ::selection { background: var(--color-paper); color: var(--color-navy); }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  section[id] { scroll-margin-top: 4.5rem; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* Extended-width display face. Used for the wordmark and section statements only. */
+  .font-wide {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-variation-settings: "wdth" 125;
+    font-stretch: 125%;
+  }
+  /* Page gutter shared by every section, so all content hangs from one left edge. */
+  .gutter {
+    padding-inline: clamp(1.25rem, 5vw, 5rem);
+  }
 }
