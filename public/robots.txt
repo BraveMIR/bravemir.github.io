@@ -1,0 +1,16 @@
+# Search engines may visit, but every page carries <meta name="robots" content="noindex, nofollow">,
+# so nothing is listed in search results. (Blocking them here would hide that tag from them.)
+User-agent: *
+Allow: /
+
+# AI training / scraping crawlers: not allowed at all.
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Bytespider
+User-agent: Applebot-Extended
+Disallow: /

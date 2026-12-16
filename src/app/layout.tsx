@@ -23,6 +23,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "BRAVEMIR — Beyond the Ordinary.",
   description: "주식회사 브레이브미르 공식 홈페이지. 익숙함을 넘어, 새로운 가능성으로.",
+  // Keep the site out of search engines: reachable by link only.
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false, noimageindex: true },
+  },
   openGraph: {
     title: "BRAVEMIR",
     description: "Beyond the Ordinary.",
