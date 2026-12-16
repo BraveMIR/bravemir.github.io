@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
+import { useSmoothScroll } from "@/components/SmoothScroll";
 import type { Locale } from "@/lib/i18n";
 
-const SECTIONS = ["about", "vision", "values", "contact"] as const;
+const SECTIONS = ["about", "vision", "work", "values", "contact"] as const;
 
 function LangSwitch({ className = "" }: { className?: string }) {
   const { locale, setLocale, t } = useLocale();
@@ -36,6 +37,7 @@ function LangSwitch({ className = "" }: { className?: string }) {
 export function Header() {
   const { t } = useLocale();
   const reduce = useReducedMotion();
+  const { lenis, scrollToHash } = useSmoothScroll();
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -53,7 +55,9 @@ export function Header() {
       const delta = y - lastY.current;
       // Never slide away while keyboard focus is inside the header (WCAG 2.4.11).
       const focusInside = headerRef.current?.contains(document.activeElement) ?? false;
-      if (y < 80 || focusInside) setHidden(false);
+      // Nor during an in-page navigation jump (SmoothScroll sets the flag for its duration).
+      const navigating = window.__bravemirNavigating === true;
+      if (y < 80 || focusInside || navigating) setHidden(false);
       else if (delta > 6) setHidden(true);
       else if (delta < -6) setHidden(false);
       lastY.current = y;
@@ -104,6 +108,26 @@ export function Header() {
     };
   }, [open]);
 
+  // Lenis drives wheel scrolling on the window, so pause it while the menu covers the page.
+  useEffect(() => {
+    if (!open || !lenis) return;
+    lenis.stop();
+    return () => lenis.start();
+  }, [open, lenis]);
+
+  /* In-page navigation through Lenis (or native smooth scroll for reduced motion).
+     From the open menu, close it first and scroll once the page is unlocked again. */
+  const go = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (open) {
+      setOpen(false);
+      window.setTimeout(() => scrollToHash(hash), 0);
+    } else {
+      scrollToHash(hash);
+    }
+  };
+
   const visible = open || !hidden;
   const barBg = solid && !open ? "bg-abyss/95 border-line-dark" : "bg-transparent border-transparent";
 
@@ -127,24 +151,21 @@ export function Header() {
         <div className="gutter flex h-16 items-center justify-between md:h-[4.5rem]">
           <a
             href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              setOpen(false);
-              window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-            }}
+            onClick={(e) => go(e, "#top")}
             className="font-wide text-[0.95rem] font-semibold tracking-[0.02em] md:text-base"
           >
             BRAVEMIR
           </a>
 
-          <div className="hidden items-center gap-10 md:flex">
+          <div className="hidden items-center gap-6 md:flex lg:gap-10">
             <nav aria-label={t.navLabel}>
-              <ul className="flex items-center gap-8">
+              <ul className="flex items-center gap-6 lg:gap-8">
                 {SECTIONS.map((id) => (
                   <li key={id}>
                     <a
                       href={`#${id}`}
-                      className="text-sm text-paper/80 transition-colors duration-200 hover:text-paper"
+                      onClick={(e) => go(e, `#${id}`)}
+                      className="whitespace-nowrap text-sm text-paper/80 transition-colors duration-200 hover:text-paper"
                     >
                       {t.nav[id]}
                     </a>
@@ -177,20 +198,22 @@ export function Header() {
             id="mobile-menu"
             key="mobile-menu"
             role="dialog"
+            aria-modal="true"
             aria-label={t.navLabel}
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.25, ease: "easeOut" }}
-            className="fixed inset-0 z-40 flex flex-col bg-abyss pt-16 text-paper md:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-abyss pt-16 text-paper md:hidden"
           >
-            <nav aria-label={t.navLabel} className="gutter flex flex-1 flex-col justify-center">
-              <ul className="flex flex-col gap-6">
+            <nav aria-label={t.navLabel} className="gutter flex flex-1 flex-col py-8">
+              <ul className="my-auto flex flex-col gap-6">
                 {SECTIONS.map((id) => (
                   <li key={id}>
                     <a
                       href={`#${id}`}
-                      onClick={() => setOpen(false)}
+                      onClick={(e) => go(e, `#${id}`)}
                       className="font-wide text-[clamp(2rem,10vw,3rem)] font-medium leading-none tracking-[-0.01em]"
                     >
                       {t.nav[id]}

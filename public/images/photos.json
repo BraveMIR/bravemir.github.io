@@ -1,0 +1,122 @@
+[
+  {
+    "slot": "hero",
+    "src1200": "/images/hero-1200.jpg",
+    "src2400": "/images/hero-2400.jpg",
+    "width": 2400,
+    "height": 1602,
+    "alt": {
+      "ko": "바람에 눈보라가 흩날리는 설산 능선",
+      "en": "Snow blowing off a wind-swept mountain ridge"
+    },
+    "photographer": "Alessio Soggetti",
+    "photographerUrl": "https://unsplash.com/@asoggetti",
+    "sourceUrl": "https://unsplash.com/photos/snow-covered-mountains-under-clear-sky-during-daytime-IuSemNxGS88",
+    "license": "Unsplash License"
+  },
+  {
+    "slot": "about",
+    "src1200": "/images/about-1200.jpg",
+    "src2400": "/images/about-2400.jpg",
+    "width": 2400,
+    "height": 1602,
+    "alt": {
+      "ko": "안개 바다 위로 솟은 고요한 산",
+      "en": "A quiet mountain rising above a sea of mist"
+    },
+    "photographer": "Alessio Soggetti",
+    "photographerUrl": "https://unsplash.com/@asoggetti",
+    "sourceUrl": "https://unsplash.com/photos/mountain-in-mist-Q34UnSczYXE",
+    "license": "Unsplash License"
+  },
+  {
+    "slot": "vision",
+    "src1200": "/images/vision-1200.jpg",
+    "src2400": "/images/vision-2400.jpg",
+    "width": 2400,
+    "height": 1348,
+    "alt": {
+      "ko": "구름 바다 너머로 펼쳐진 지평선",
+      "en": "A horizon stretching beyond a sea of clouds"
+    },
+    "photographer": "Allan Nygren",
+    "photographerUrl": "https://unsplash.com/@coloradohiker",
+    "sourceUrl": "https://unsplash.com/photos/photo-of-thick-white-clouds--OyWCXEczxI",
+    "license": "Unsplash License"
+  },
+  {
+    "slot": "work-1",
+    "src1200": "/images/work-1-1200.jpg",
+    "src2400": "/images/work-1-2400.jpg",
+    "width": 2400,
+    "height": 1600,
+    "alt": {
+      "ko": "빛이 반사되어 일렁이는 수면",
+      "en": "Light rippling across the surface of water"
+    },
+    "photographer": "Freddy G",
+    "photographerUrl": "https://unsplash.com/@freddygmedia",
+    "sourceUrl": "https://unsplash.com/photos/a-body-of-water-filled-with-lots-of-water-1CIybtsvV2Q",
+    "license": "Unsplash License"
+  },
+  {
+    "slot": "work-2",
+    "src1200": "/images/work-2-1200.jpg",
+    "src2400": "/images/work-2-2400.jpg",
+    "width": 2400,
+    "height": 1800,
+    "alt": {
+      "ko": "봉우리와 봉우리를 잇는 능선",
+      "en": "Ridgelines linking peak to peak"
+    },
+    "photographer": "Matt Artz",
+    "photographerUrl": "https://unsplash.com/@mattartz",
+    "sourceUrl": "https://unsplash.com/photos/birds-eye-view-photograph-of-mountains-f_z5OjzWQK8",
+    "license": "Unsplash License"
+  },
+  {
+    "slot": "work-3",
+    "src1200": "/images/work-3-1200.jpg",
+    "src2400": "/images/work-3-2400.jpg",
+    "width": 2400,
+    "height": 1387,
+    "alt": {
+      "ko": "바람이 새긴 모래 언덕의 물결",
+      "en": "Wind-carved ripples across a sand dune"
+    },
+    "photographer": "Marjan Taghipour",
+    "photographerUrl": "https://unsplash.com/@marjantaghipour",
+    "sourceUrl": "https://unsplash.com/photos/a-planet-in-space-0fof1Z4CwQo",
+    "license": "Unsplash License"
+  },
+  {
+    "slot": "work-4",
+    "src1200": "/images/work-4-1200.jpg",
+    "src2400": "/images/work-4-2400.jpg",
+    "width": 2400,
+    "height": 1800,
+    "alt": {
+      "ko": "안개 낀 호수를 가로지르는 다리",
+      "en": "A bridge spanning a misty lake at dawn"
+    },
+    "photographer": "Minhyung Kim",
+    "photographerUrl": "https://unsplash.com/@gentrykim",
+    "sourceUrl": "https://unsplash.com/photos/misty-lake-with-mountains-and-a-bridge-tower-at-dawn-2SMhL4VA-gI",
+    "license": "Unsplash License"
+  },
+  {
+    "slot": "contact",
+    "src1200": "/images/contact-1200.jpg",
+    "src2400": "/images/contact-2400.jpg",
+    "width": 2400,
+    "height": 1596,
+    "alt": {
+      "ko": "밤바다 위로 비치는 달빛",
+      "en": "Moonlight on a dark sea at night"
+    },
+    "photographer": "Gamze",
+    "photographerUrl": "https://unsplash.com/@delikosesi",
+    "sourceUrl": "https://unsplash.com/photos/moonlight-reflecting-on-a-dark-ocean-at-night-bGici9Rzpsw",
+    "license": "Unsplash License"
+  }
+]

@@ -2,10 +2,14 @@
 
 import { ArrowUp } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
+import { useSmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/lib/site.config";
 
 export function Footer() {
   const { t, locale } = useLocale();
+  // Uses the running Lenis instance when there is one; otherwise window.scrollTo
+  // (instant under reduced motion). Safe outside the provider too.
+  const { scrollToHash } = useSmoothScroll();
 
   const rows: { label: string; value: string }[] = [
     { label: t.footer.ceoLabel, value: site.ceo[locale] },
@@ -42,8 +46,7 @@ export function Footer() {
           href="#top"
           onClick={(e) => {
             e.preventDefault();
-            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+            scrollToHash("#top");
           }}
           className="-my-2 inline-flex items-center gap-2 py-2 text-xs text-mist transition-colors duration-300 hover:text-paper"
         >

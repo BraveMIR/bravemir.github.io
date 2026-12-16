@@ -39,7 +39,73 @@
     outline: 2px solid currentColor;
     outline-offset: 4px;
   }
-  section[id] { scroll-margin-top: 4.5rem; }
+  /* Sections pad their own tops for the fixed header (and pinned stages must land pinned), so
+     anchor jumps land on the section edge. SmoothScroll keeps the header visible during the jump. */
+  section[id] { scroll-margin-top: 0; }
+}
+
+/* One photo treatment for every photograph on the page: monochrome, a navy colour cast and a
+   single abyss multiply. Each photo sets only its own exposure (and, rarely, contrast):
+     <div class="photo-tone">  <img class="photo-tone-img" style="--exposure:.8"> </div>
+   The two cast layers are pseudo-elements painted above the image inside an isolated frame. */
+@layer components {
+  .photo-tone {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-navy);
+  }
+  .photo-tone::before,
+  .photo-tone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .photo-tone::before { background: var(--color-navy); mix-blend-mode: color; }
+  .photo-tone::after { background: rgb(5 11 21 / 0.22); mix-blend-mode: multiply; }
+  .photo-tone-img {
+    filter: grayscale(1) contrast(calc(1.06 * var(--contrast, 1))) brightness(var(--exposure, 0.8));
+  }
+
+  /* The hero photo seen through the wordmark: same image and sizing as the hero <img>. */
+  .hero-letter-photo {
+    background-image: url(/images/hero-1200.jpg);
+    background-image: image-set(url(/images/hero-1200.jpg) 1x, url(/images/hero-2400.jpg) 2x);
+    background-size: cover;
+    background-position: 60% 50%;
+  }
+  @media (min-width: 640px) {
+    .hero-letter-photo { background-position: 50% 50%; }
+  }
+
+  /* Page-load curtain (Intro.tsx). Server-rendered hidden; the inline script in layout.tsx sets
+     html[data-intro=play] before first paint. Pure CSS, so it plays the same before hydration,
+     and the forwards fill guarantees it can never stay up or block input. */
+  .intro-curtain { display: none; }
+  html[data-intro="play"] .intro-curtain {
+    display: block;
+    pointer-events: none;
+    animation: intro-lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.3s forwards;
+  }
+  html[data-intro="play"] .intro-letter {
+    transform: translateY(110%);
+    animation: intro-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(0.1s + var(--i) * 0.06s);
+  }
+  /* The hero letters are already in place under the curtain (match cut). */
+  html[data-intro="play"] [data-hero-letter] { transform: none !important; }
+}
+
+@keyframes intro-rise { to { transform: translateY(0); } }
+@keyframes intro-lift {
+  from { clip-path: inset(0 0 0 0); }
+  99% { clip-path: inset(0 0 100% 0); visibility: visible; }
+  to { clip-path: inset(0 0 100% 0); visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain { display: none !important; }
 }
 
 @layer utilities {

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Noto_Sans_KR } from "next/font/google";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/lib/site.config";
 import "./globals.css";
 
@@ -35,11 +36,23 @@ export const viewport: Viewport = {
   themeColor: "#050b15",
 };
 
+const INTRO_SCRIPT = `(function(){try{if(location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("bravemir-intro-seen"))return;document.documentElement.setAttribute("data-intro","play")}catch(e){}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${archivo.variable} ${notoKr.variable} antialiased`}>
+    <html lang="ko" className={`${archivo.variable} ${notoKr.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Decide the page-load intro before first paint (see .intro-curtain in globals.css):
+            once per session, never for reduced motion or a deep link. */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <noscript>
+          <style>{"[data-reveal]{transform:none!important;opacity:1!important}"}</style>
+        </noscript>
+      </head>
       <body className="min-h-dvh">
-        <LocaleProvider>{children}</LocaleProvider>
+        <LocaleProvider>
+          <SmoothScroll>{children}</SmoothScroll>
+        </LocaleProvider>
       </body>
     </html>
   );

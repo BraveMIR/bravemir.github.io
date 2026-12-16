@@ -6,7 +6,8 @@ import type { ReactNode } from "react";
 /**
  * The one scroll-reveal used across the page: text rises out of a clipping mask, once.
  * Use it for section statements only, not for every paragraph.
- * Reduced motion is handled by <MotionConfig reducedMotion="user"> in LocaleProvider.
+ * Reduced motion: the CSS overrides below pin the final state (before hydration too), so nothing
+ * waits on an IntersectionObserver to become readable.
  */
 export function Reveal({
   children,
@@ -27,7 +28,8 @@ export function Reveal({
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
     >
       <motion.span
-        className="block"
+        data-reveal
+        className="block motion-reduce:transform-none!"
         variants={{ hidden: { y: "105%" }, shown: { y: "0%" } }}
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay }}
       >
@@ -49,7 +51,8 @@ export function FadeIn({
 }) {
   return (
     <motion.div
-      className={className}
+      data-reveal
+      className={`motion-reduce:opacity-100! ${className ?? ""}`}
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
